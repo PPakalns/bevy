@@ -146,7 +146,7 @@ impl<M: Message> fmt::Debug for MessageId<M> {
         write!(
             f,
             "message<{}>#{}",
-            core::any::type_name::<M>().split("::").last().unwrap(),
+            bevy_utils::DebugName::type_name_str::<M>().split("::").last().unwrap(),
             self.id,
         )
     }

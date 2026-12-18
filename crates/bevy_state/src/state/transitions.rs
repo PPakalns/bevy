@@ -90,7 +90,7 @@ pub enum StateTransitionSystems {
     EnterSchedules,
 }
 
-#[derive(SystemSet, Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(SystemSet, Clone, PartialEq, Eq, Hash)]
 /// System set that runs exit schedule(s) for state `S`.
 pub struct ExitSchedules<S: States>(PhantomData<S>);
 
@@ -100,7 +100,7 @@ impl<S: States> Default for ExitSchedules<S> {
     }
 }
 
-#[derive(SystemSet, Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(SystemSet, Clone, PartialEq, Eq, Hash)]
 /// System set that runs transition schedule(s) for state `S`.
 pub struct TransitionSchedules<S: States>(PhantomData<S>);
 
@@ -110,7 +110,7 @@ impl<S: States> Default for TransitionSchedules<S> {
     }
 }
 
-#[derive(SystemSet, Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(SystemSet, Clone, PartialEq, Eq, Hash)]
 /// System set that runs enter schedule(s) for state `S`.
 pub struct EnterSchedules<S: States>(PhantomData<S>);
 
@@ -121,7 +121,7 @@ impl<S: States> Default for EnterSchedules<S> {
 }
 
 /// System set that applies transitions for state `S`.
-#[derive(SystemSet, Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(SystemSet, Clone, PartialEq, Eq, Hash)]
 pub(crate) struct ApplyStateTransition<S: States>(PhantomData<S>);
 
 impl<S: States> Default for ApplyStateTransition<S> {
@@ -290,3 +290,17 @@ pub(crate) fn run_transition<S: States>(
 
     let _ = world.try_run_schedule(OnTransition { exited, entered });
 }
+
+/// `Debug` of the state system sets above. The derived one would print `PhantomData<S>`, which
+/// embeds the full type name of `S` in every binary; [`DebugName`] does so only with `debug`.
+macro_rules! impl_state_set_debug {
+    ($($name:ident),*) => {$(
+        impl<S: States> core::fmt::Debug for $name<S> {
+            fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+                write!(f, "{}<{}>", stringify!($name), bevy_utils::prelude::DebugName::type_name::<S>())
+            }
+        }
+    )*};
+}
+
+impl_state_set_debug!(ExitSchedules, TransitionSchedules, EnterSchedules, ApplyStateTransition);

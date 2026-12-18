@@ -337,8 +337,8 @@ impl<T: Specializable, S: Specializer<T>> Variants<T, S> {
                             This means the Specializer implementation uses unused information \
                             from the key to specialize the pipeline. This is not allowed \
                             because it would invalidate the cache.",
-                            core::any::type_name::<T>(),
-                            core::any::type_name::<S>()
+                            bevy_utils::DebugName::type_name_str::<T>(),
+                            bevy_utils::DebugName::type_name_str::<S>()
                         );
                     }
                 }

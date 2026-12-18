@@ -89,6 +89,16 @@ impl DebugName {
         }
     }
 
+    /// [`core::any::type_name`] of `T` as a static string.
+    ///
+    /// Returns a generic message if the `debug` feature is not enabled, so type names don't end up in the binary.
+    pub fn type_name_str<T: ?Sized>() -> &'static str {
+        #[cfg(feature = "debug")]
+        return type_name::<T>();
+        #[cfg(not(feature = "debug"))]
+        return FEATURE_DISABLED;
+    }
+
     /// Create a new `DebugName` from a type by using its [`core::any::type_name`]
     ///
     /// This is the same as `type_name::<T>()`, but can be used where the type of a

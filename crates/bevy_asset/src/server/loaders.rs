@@ -31,7 +31,7 @@ impl AssetLoaders {
         let type_path = L::type_path();
         // TODO: Allow using the short path of loaders.
         let loader_asset_type = TypeId::of::<L::Asset>();
-        let loader_asset_type_name = core::any::type_name::<L::Asset>();
+        let loader_asset_type_name = bevy_utils::DebugName::type_name_str::<L::Asset>();
 
         let loader = Arc::new(loader);
 
@@ -99,7 +99,7 @@ impl AssetLoaders {
     /// real loader is added.
     pub(crate) fn reserve<L: AssetLoader>(&mut self, extensions: &[&str]) {
         let loader_asset_type = TypeId::of::<L::Asset>();
-        let loader_asset_type_name = core::any::type_name::<L::Asset>();
+        let loader_asset_type_name = bevy_utils::DebugName::type_name_str::<L::Asset>();
         let type_path = L::type_path();
         // TODO: Allow using the short path of loaders.
 
@@ -349,7 +349,7 @@ mod tests {
 
             Err(format!(
                 "Loaded {}:{}",
-                core::any::type_name::<Self::Asset>(),
+                bevy_utils::DebugName::type_name_str::<Self::Asset>(),
                 N
             ))
         }

@@ -114,7 +114,7 @@ impl<A: Asset> Debug for AssetId<A> {
                 write!(
                     f,
                     "AssetId<{}>{{ index: {}, generation: {}}}",
-                    core::any::type_name::<A>(),
+                    bevy_utils::DebugName::type_name_str::<A>(),
                     index.index,
                     index.generation
                 )
@@ -123,7 +123,7 @@ impl<A: Asset> Debug for AssetId<A> {
                 write!(
                     f,
                     "AssetId<{}>{{uuid: {}}}",
-                    core::any::type_name::<A>(),
+                    bevy_utils::DebugName::type_name_str::<A>(),
                     uuid
                 )
             }
@@ -225,7 +225,7 @@ impl UntypedAssetId {
             self.type_id(),
             TypeId::of::<A>(),
             "The target AssetId<{}>'s TypeId does not match the TypeId of this UntypedAssetId",
-            core::any::type_name::<A>()
+            bevy_utils::DebugName::type_name_str::<A>()
         );
         self.typed_unchecked()
     }
@@ -240,7 +240,7 @@ impl UntypedAssetId {
         let Ok(id) = self.try_typed() else {
             panic!(
                 "The target AssetId<{}>'s TypeId does not match the TypeId of this UntypedAssetId",
-                core::any::type_name::<A>()
+                bevy_utils::DebugName::type_name_str::<A>()
             )
         };
 

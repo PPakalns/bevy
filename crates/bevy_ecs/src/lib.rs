@@ -132,6 +132,28 @@ pub mod __macro_exports {
     pub use alloc::vec::Vec;
 }
 
+/// Keeps a macro-generated diagnostic string literal only with the `debug` feature,
+/// so derived names (e.g. `SystemParam` field names) don't end up in release binaries.
+#[doc(hidden)]
+#[macro_export]
+#[cfg(feature = "debug")]
+macro_rules! __debug_text {
+    ($text:expr) => {
+        $text
+    };
+}
+
+/// Keeps a macro-generated diagnostic string literal only with the `debug` feature,
+/// so derived names (e.g. `SystemParam` field names) don't end up in release binaries.
+#[doc(hidden)]
+#[macro_export]
+#[cfg(not(feature = "debug"))]
+macro_rules! __debug_text {
+    ($text:expr) => {
+        ""
+    };
+}
+
 /// Event sent when a hotpatch happens.
 ///
 /// Can be used for causing custom behavior on hot-patch.

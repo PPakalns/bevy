@@ -112,7 +112,7 @@ impl AppExtStates for SubApp {
             });
             enable_state_scoped_entities::<S>(self);
         } else {
-            let name = core::any::type_name::<S>();
+            let name = bevy_utils::DebugName::type_name_str::<S>();
             warn!("State {name} is already initialized.");
         }
 
@@ -176,7 +176,7 @@ impl AppExtStates for SubApp {
             });
             enable_state_scoped_entities::<S>(self);
         } else {
-            let name = core::any::type_name::<S>();
+            let name = bevy_utils::DebugName::type_name_str::<S>();
             warn!("Computed state {name} is already initialized.");
         }
 
@@ -207,7 +207,7 @@ impl AppExtStates for SubApp {
             });
             enable_state_scoped_entities::<S>(self);
         } else {
-            let name = core::any::type_name::<S>();
+            let name = bevy_utils::DebugName::type_name_str::<S>();
             warn!("Sub state {name} is already initialized.");
         }
 
@@ -246,7 +246,7 @@ fn enable_state_scoped_entities<S: States>(app: &mut SubApp) {
         .world()
         .contains_resource::<Messages<StateTransitionEvent<S>>>()
     {
-        let name = core::any::type_name::<S>();
+        let name = bevy_utils::DebugName::type_name_str::<S>();
         warn!("State scoped entities are enabled for state `{name}`, but the state wasn't initialized in the app!");
     }
 

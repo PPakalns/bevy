@@ -356,7 +356,7 @@ pub(crate) fn extract_render_asset<A: RenderAsset>(
                                         extracted_assets.added.insert(id);
                                     }
                                     Err(e) => {
-                                        error!("{} with RenderAssetUsages == RENDER_WORLD cannot be extracted: {e}", core::any::type_name::<A>());
+                                        error!("{} with RenderAssetUsages == RENDER_WORLD cannot be extracted: {e}", bevy_utils::DebugName::type_name_str::<A>());
                                     }
                                 };
                             }
@@ -434,7 +434,7 @@ pub fn prepare_assets<A: RenderAsset>(
             Err(PrepareAssetError::AsBindGroupError(e)) => {
                 error!(
                     "{} Bind group construction failed: {e}",
-                    core::any::type_name::<A>()
+                    bevy_utils::DebugName::type_name_str::<A>()
                 );
             }
         }
@@ -473,7 +473,7 @@ pub fn prepare_assets<A: RenderAsset>(
             Err(PrepareAssetError::AsBindGroupError(e)) => {
                 error!(
                     "{} Bind group construction failed: {e}",
-                    core::any::type_name::<A>()
+                    bevy_utils::DebugName::type_name_str::<A>()
                 );
             }
         }
@@ -482,7 +482,7 @@ pub fn prepare_assets<A: RenderAsset>(
     if bpf.exhausted() && !prepare_next_frame.assets.is_empty() {
         debug!(
             "{} write budget exhausted with {} assets remaining (wrote {})",
-            core::any::type_name::<A>(),
+            bevy_utils::DebugName::type_name_str::<A>(),
             prepare_next_frame.assets.len(),
             wrote_asset_count
         );

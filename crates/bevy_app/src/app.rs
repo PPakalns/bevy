@@ -526,7 +526,8 @@ impl App {
         plugin: Box<dyn Plugin>,
     ) -> Result<&mut Self, AppError> {
         debug!("added plugin: {}", plugin.name());
-        if plugin.is_unique() && self.main_mut().plugin_names.contains(plugin.name()) {
+        let plugin_key = (downcast_rs::Downcast::as_any(&*plugin).type_id(), plugin.name().to_string());
+        if plugin.is_unique() && self.main_mut().plugin_names.contains(&plugin_key) {
             Err(AppError::DuplicatePlugin {
                 plugin_name: plugin.name().to_string(),
             })?;
@@ -552,9 +553,7 @@ impl App {
         #[cfg(not(feature = "std"))]
         f();
 
-        self.main_mut()
-            .plugin_names
-            .insert(plugin.name().to_string());
+        self.main_mut().plugin_names.insert(plugin_key);
         self.main_mut().plugin_build_depth -= 1;
 
         #[cfg(feature = "std")]

@@ -296,7 +296,10 @@ fn derive_system_param_impl(
     let field_members = fields.members().collect::<Vec<_>>();
     let field_types = fields.iter().map(|f| &f.ty).collect::<Vec<_>>();
 
-    let field_validation_names = fields.members().map(|m| format!("::{}", quote! { #m }));
+    let field_validation_names = fields.members().map(|m| {
+        let name = format!("::{}", quote! { #m });
+        quote! { #path::__debug_text!(#name) }
+    });
     let mut field_validation_messages = Vec::with_capacity(fields.len());
     for attr in fields
         .iter()
@@ -313,8 +316,11 @@ fn derive_system_param_impl(
                 }
             })?;
         }
-        field_validation_messages
-            .push(field_validation_message.unwrap_or_else(|| quote! { err.message }));
+        field_validation_messages.push(
+            field_validation_message
+                .map(|message: syn::Expr| quote! { #path::__debug_text!(#message) })
+                .unwrap_or_else(|| quote! { err.message }),
+        );
     }
 
     let generics = ast.generics;

@@ -11,7 +11,7 @@ use bevy_ecs::{
     system::{ScheduleSystem, SystemId, SystemInput},
 };
 use bevy_platform::collections::{HashMap, HashSet};
-use core::fmt::Debug;
+use core::{any::TypeId, fmt::Debug};
 
 #[cfg(feature = "trace")]
 use tracing::{info_span, warn};
@@ -70,7 +70,8 @@ pub struct SubApp {
     pub(crate) plugin_registry: Vec<Box<dyn Plugin>>,
     /// The names of plugins that have been added to this app. (used to track duplicates and
     /// already-registered plugins)
-    pub(crate) plugin_names: HashSet<String>,
+    /// Added plugins, keyed by type and name (plugins can override [`Plugin::name`] to allow multiple instances).
+    pub(crate) plugin_names: HashSet<(TypeId, String)>,
     /// Panics if an update is attempted while plugins are building.
     pub(crate) plugin_build_depth: usize,
     pub(crate) plugins_state: PluginsState,
@@ -410,7 +411,8 @@ impl SubApp {
     where
         T: Plugin,
     {
-        self.plugin_names.contains(core::any::type_name::<T>())
+        let type_id = TypeId::of::<T>();
+        self.plugin_names.iter().any(|(id, _)| *id == type_id)
     }
 
     /// See [`App::get_added_plugins`].

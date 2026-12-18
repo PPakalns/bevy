@@ -255,7 +255,7 @@ pub trait PluginGroup: Sized {
     fn build(self) -> PluginGroupBuilder;
     /// Configures a name for the [`PluginGroup`] which is primarily used for debugging.
     fn name() -> String {
-        core::any::type_name::<Self>().to_string()
+        bevy_utils::DebugName::type_name_str::<Self>().to_string()
     }
     /// Sets the value of the given [`Plugin`], if it exists
     fn set<T: Plugin>(self, plugin: T) -> PluginGroupBuilder {
@@ -363,7 +363,7 @@ impl PluginGroupBuilder {
         self.try_set(plugin).unwrap_or_else(|_| {
             panic!(
                 "{} does not exist in this PluginGroup",
-                core::any::type_name::<T>(),
+                bevy_utils::DebugName::type_name_str::<T>(),
             )
         })
     }
@@ -439,7 +439,7 @@ impl PluginGroupBuilder {
             .unwrap_or_else(|_| {
                 panic!(
                     "Plugin does not exist in group: {}.",
-                    core::any::type_name::<Target>()
+                    bevy_utils::DebugName::type_name_str::<Target>()
                 )
             })
     }
@@ -489,7 +489,7 @@ impl PluginGroupBuilder {
             .unwrap_or_else(|_| {
                 panic!(
                     "Plugin does not exist in group: {}.",
-                    core::any::type_name::<Target>()
+                    bevy_utils::DebugName::type_name_str::<Target>()
                 )
             })
     }

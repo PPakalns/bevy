@@ -34,7 +34,7 @@ use bevy_platform::{
 };
 use bevy_tasks::IoTaskPool;
 use core::{
-    any::{type_name, TypeId},
+    any::TypeId,
     future::Future,
     panic::AssertUnwindSafe,
     task::Poll,
@@ -880,7 +880,7 @@ impl AssetServer {
         future: impl Future<Output = Result<A, E>> + Send + 'static,
     ) -> Handle<A> {
         let mut infos = self.write_infos();
-        let handle = infos.create_loading_handle_untyped(TypeId::of::<A>(), type_name::<A>());
+        let handle = infos.create_loading_handle_untyped(TypeId::of::<A>(), bevy_utils::DebugName::type_name_str::<A>());
 
         bevy_tasks::cfg::multi_threaded! {
             if {} else {
@@ -1348,7 +1348,7 @@ impl AssetServer {
         self.get_or_create_path_handle_erased(
             path.into().into_owned(),
             TypeId::of::<A>(),
-            Some(type_name::<A>()),
+            Some(bevy_utils::DebugName::type_name_str::<A>()),
             meta_transform,
         )
         .typed_unchecked()
@@ -1788,7 +1788,7 @@ impl<'a> LoadBuilder<'a> {
     /// builder. See its docs for more details.
     #[must_use = "not using the returned strong handle may result in the unexpected release of the asset"]
     pub fn load<'b, A: Asset>(self, asset_path: impl Into<AssetPath<'b>>) -> Handle<A> {
-        self.load_typed_internal(TypeId::of::<A>(), Some(type_name::<A>()), asset_path.into())
+        self.load_typed_internal(TypeId::of::<A>(), Some(bevy_utils::DebugName::type_name_str::<A>()), asset_path.into())
             .typed_unchecked()
     }
 

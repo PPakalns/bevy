@@ -78,7 +78,7 @@ impl<C: Component + ShaderType> Default for ComponentUniforms<C> {
         let mut uniforms = DynamicUniformBuffer::default();
         uniforms.set_label(Some(&format!(
             "{} ComponentUniforms buffer",
-            core::any::type_name::<C>()
+            bevy_utils::DebugName::type_name_str::<C>()
         )));
         Self { uniforms }
     }

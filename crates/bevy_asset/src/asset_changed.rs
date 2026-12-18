@@ -17,7 +17,6 @@ use bevy_ecs::{
 };
 use bevy_platform::collections::HashMap;
 use core::marker::PhantomData;
-use disqualified::ShortName;
 use tracing::error;
 
 /// A resource that stores the last tick an asset was changed. This is used by
@@ -181,7 +180,7 @@ unsafe impl<A: AsAssetId> WorldQuery for AssetChanged<A> {
             error!(
                 "AssetChanges<{ty}> resource was removed, please do not remove \
                 AssetChanges<{ty}> when using the AssetChanged<{ty}> world query",
-                ty = ShortName::of::<A>()
+                ty = bevy_utils::DebugName::type_name::<A>().shortname()
             );
 
             return AssetChangedFetch {

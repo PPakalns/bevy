@@ -9,7 +9,7 @@ use crate::{
     UntypedHandle,
 };
 use alloc::{borrow::ToOwned, boxed::Box, sync::Arc};
-use core::any::{type_name, TypeId};
+use core::any::TypeId;
 use std::path::Path;
 use tracing::error;
 
@@ -93,7 +93,7 @@ impl<'ctx, 'builder> NestedLoadBuilder<'ctx, 'builder> {
         // The doc comment slightly lies: if `LoadContext::should_load_dependencies` is true, the
         // load will not be started, but the matching handle will still be returned. The caller
         // can't tell the difference.
-        self.load_internal(TypeId::of::<A>(), Some(type_name::<A>()), path.into())
+        self.load_internal(TypeId::of::<A>(), Some(bevy_utils::DebugName::type_name_str::<A>()), path.into())
             .typed_debug_checked()
     }
 

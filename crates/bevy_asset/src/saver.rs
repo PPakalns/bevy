@@ -95,7 +95,7 @@ impl<S: AssetSaver> ErasedAssetSaver for S {
         })
     }
     fn type_name(&self) -> &'static str {
-        core::any::type_name::<S>()
+        bevy_utils::DebugName::type_name_str::<S>()
     }
 }
 

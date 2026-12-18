@@ -12,7 +12,6 @@ use core::{
     marker::PhantomData,
 };
 use crossbeam_channel::{Receiver, Sender};
-use disqualified::ShortName;
 use thiserror::Error;
 use uuid::Uuid;
 
@@ -363,7 +362,8 @@ pub fn asset_value<I: Into<A>, A: Asset>(asset: I) -> HandleTemplate<A> {
 
 impl<A: Asset> core::fmt::Debug for Handle<A> {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        let name = ShortName::of::<A>();
+        let debug_name = bevy_utils::DebugName::type_name::<A>();
+        let name = debug_name.shortname();
         match self {
             Handle::Strong(handle) => {
                 write!(
@@ -536,7 +536,7 @@ impl UntypedHandle {
         let Ok(handle) = self.try_typed() else {
             panic!(
                 "The target Handle<{}>'s TypeId does not match the TypeId of this UntypedHandle",
-                core::any::type_name::<A>()
+                bevy_utils::DebugName::type_name_str::<A>()
             )
         };
 

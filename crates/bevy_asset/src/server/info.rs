@@ -15,7 +15,7 @@ use bevy_platform::collections::{hash_map::Entry, HashMap, HashSet};
 use bevy_tasks::Task;
 use bevy_utils::{TypeIdHashMap, TypeIdHashMapEntry};
 use core::{
-    any::{type_name, TypeId},
+    any::TypeId,
     task::Waker,
 };
 use crossbeam_channel::Sender;
@@ -215,7 +215,7 @@ impl AssetInfos {
         let (handle, should_load) = self.get_or_create_path_handle_erased(
             path,
             TypeId::of::<A>(),
-            Some(type_name::<A>()),
+            Some(bevy_utils::DebugName::type_name_str::<A>()),
             loading_mode,
             meta_transform,
         );

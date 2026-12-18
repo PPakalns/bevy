@@ -4,7 +4,7 @@ use bevy_platform::{
     hash::FixedHasher,
 };
 use bevy_ptr::{MovingPtr, OwningPtr};
-use bevy_utils::TypeIdHashMap;
+use bevy_utils::{prelude::DebugName, TypeIdHashMap};
 use core::{any::TypeId, ptr::NonNull};
 use indexmap::{IndexMap, IndexSet};
 
@@ -85,7 +85,7 @@ impl BundleInfo {
     /// Every ID in `component_ids` must be valid within the World that owns the `BundleInfo`
     /// and must be in the same order as the source bundle type writes its components in.
     unsafe fn new(
-        bundle_type_name: &'static str,
+        bundle_type_name: DebugName,
         storages: &mut Storages,
         components: &Components,
         mut component_ids: Vec<ComponentId>,
@@ -469,7 +469,7 @@ impl Bundles {
                 // - its info was created
                 // - appropriate storage for it has been initialized.
                 // - it was created in the same order as the components in T
-                unsafe { BundleInfo::new(core::any::type_name::<T>(), storages, components, component_ids, id) };
+                unsafe { BundleInfo::new(DebugName::type_name::<T>(), storages, components, component_ids, id) };
             bundle_infos.push(bundle_info);
             id
         })
@@ -629,7 +629,7 @@ fn initialize_dynamic_bundle(
     let id = BundleId(bundle_infos.len());
     let bundle_info =
         // SAFETY: `component_ids` are valid as they were just checked
-        unsafe { BundleInfo::new("<dynamic bundle>", storages, components, component_ids, id) };
+        unsafe { BundleInfo::new(DebugName::borrowed("<dynamic bundle>"), storages, components, component_ids, id) };
     bundle_infos.push(bundle_info);
 
     (id, storage_types)

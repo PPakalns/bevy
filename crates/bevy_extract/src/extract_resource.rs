@@ -52,7 +52,7 @@ impl<
         } else {
             once!(bevy_log::error!(
                 "Sub app did not exist when trying to add `extract_resource` for <{}>.",
-                core::any::type_name::<R>()
+                bevy_utils::DebugName::type_name_str::<R>()
             ));
         }
     }
@@ -75,7 +75,7 @@ pub fn extract_resource<R: ExtractResource<L, F, Mutability = Mutable>, L: AppLa
                 once!(bevy_log::warn!(
                     "Removing resource {} from sub world not expected, adding using `Commands`.
                 This may decrease performance",
-                    core::any::type_name::<R>()
+                    bevy_utils::DebugName::type_name_str::<R>()
                 ));
             }
 

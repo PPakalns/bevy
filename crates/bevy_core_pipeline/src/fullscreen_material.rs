@@ -4,7 +4,6 @@
 //!
 //! Users need to use the [`FullscreenMaterial`] trait to define the parameters like ordering.
 
-use core::any::type_name;
 use core::marker::PhantomData;
 
 use crate::{schedule::Core3d, tonemapping::tonemapping, Core3dSystems, FullscreenShader};
@@ -164,7 +163,7 @@ fn init_pipeline<T: FullscreenMaterial>(
 
     let vertex_state = fullscreen_shader.to_vertex_state();
     let desc = RenderPipelineDescriptor {
-        label: Some(format!("fullscreen_material_pipeline<{}>", type_name::<T>()).into()),
+        label: Some(format!("fullscreen_material_pipeline<{}>", bevy_utils::DebugName::type_name_str::<T>()).into()),
         layout: vec![layout.clone()],
         vertex: vertex_state,
         fragment: Some(FragmentState {
@@ -314,7 +313,7 @@ pub fn fullscreen_material_system<T: FullscreenMaterial>(
     let bind_group = bind_groups.cache.get_current_bind_group(source);
 
     if pass_label.is_empty() {
-        *pass_label = format!("fullscreen_material_pass<{}>", type_name::<T>());
+        *pass_label = format!("fullscreen_material_pass<{}>", bevy_utils::DebugName::type_name_str::<T>());
     }
     let pass_descriptor = RenderPassDescriptor {
         label: Some(&pass_label),

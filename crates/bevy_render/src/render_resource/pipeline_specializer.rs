@@ -232,7 +232,7 @@ impl<S: SpecializedMeshPipeline> SpecializedMeshPipelines<S> {
                 .map_err(|mut err| {
                     {
                         let SpecializedMeshPipelineError::MissingVertexAttribute(err) = &mut err;
-                        err.pipeline_type = Some(core::any::type_name::<S>());
+                        err.pipeline_type = Some(bevy_utils::DebugName::type_name_str::<S>());
                     }
                     err
                 })?;
@@ -261,7 +261,7 @@ impl<S: SpecializedMeshPipeline> SpecializedMeshPipelines<S> {
                                     unused' MeshVertexBufferLayout information to specialize \
                                     the pipeline. This is not allowed because it would invalidate \
                                     the pipeline cache.",
-                                core::any::type_name::<S>()
+                                bevy_utils::DebugName::type_name_str::<S>()
                             );
                         }
                     }

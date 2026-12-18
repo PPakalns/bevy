@@ -266,7 +266,7 @@ pub(crate) fn meta_transform_settings<S: Settings>(
         } else {
             error!(
                 "Configured settings type {} does not match AssetLoader settings type",
-                core::any::type_name::<S>(),
+                bevy_utils::DebugName::type_name_str::<S>(),
             );
         }
     }

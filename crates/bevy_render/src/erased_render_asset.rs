@@ -412,7 +412,7 @@ pub fn prepare_erased_assets<A: ErasedRenderAsset>(
             Err(PrepareAssetError::AsBindGroupError(e)) => {
                 error!(
                     "{} Bind group construction failed: {e}",
-                    core::any::type_name::<A>()
+                    bevy_utils::DebugName::type_name_str::<A>()
                 );
             }
         }
@@ -451,7 +451,7 @@ pub fn prepare_erased_assets<A: ErasedRenderAsset>(
             Err(PrepareAssetError::AsBindGroupError(e)) => {
                 error!(
                     "{} Bind group construction failed: {e}",
-                    core::any::type_name::<A>()
+                    bevy_utils::DebugName::type_name_str::<A>()
                 );
             }
         }
@@ -460,7 +460,7 @@ pub fn prepare_erased_assets<A: ErasedRenderAsset>(
     if bpf.exhausted() && !prepare_next_frame.assets.is_empty() {
         debug!(
             "{} write budget exhausted with {} assets remaining (wrote {})",
-            core::any::type_name::<A>(),
+            bevy_utils::DebugName::type_name_str::<A>(),
             prepare_next_frame.assets.len(),
             wrote_asset_count
         );

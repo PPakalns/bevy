@@ -100,8 +100,8 @@ impl<P: PhaseItem> DrawFunctionsInternal<P> {
         self.get_id::<T>().unwrap_or_else(|| {
             panic!(
                 "Draw function {} not found for {}",
-                core::any::type_name::<T>(),
-                core::any::type_name::<P>()
+                bevy_utils::DebugName::type_name_str::<T>(),
+                bevy_utils::DebugName::type_name_str::<P>()
             )
         })
     }
@@ -372,7 +372,7 @@ impl AddRenderCommand for SubApp {
                 panic!(
                     "DrawFunctions<{}> must be added to the world as a resource \
                      before adding render commands to it",
-                    core::any::type_name::<P>(),
+                    bevy_utils::DebugName::type_name_str::<P>(),
                 );
             });
         draw_functions.write().add_with::<C, _>(draw_function);

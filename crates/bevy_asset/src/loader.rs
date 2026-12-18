@@ -13,7 +13,7 @@ use bevy_platform::collections::{hash_map::Entry, HashMap, HashSet};
 use bevy_reflect::TypePath;
 use bevy_tasks::{BoxedFuture, ConditionalSendFuture};
 use core::{
-    any::{type_name, Any, TypeId},
+    any::{Any, TypeId},
     convert::Infallible,
 };
 use downcast_rs::{impl_downcast, Downcast};
@@ -124,7 +124,7 @@ where
     }
 
     fn asset_type_name(&self) -> &'static str {
-        type_name::<L::Asset>()
+        bevy_utils::DebugName::type_name_str::<L::Asset>()
     }
 
     fn asset_type_id(&self) -> TypeId {
@@ -335,7 +335,7 @@ impl<A: Asset> AssetContainer for A {
     }
 
     fn asset_type_name(&self) -> &'static str {
-        type_name::<A>()
+        bevy_utils::DebugName::type_name_str::<A>()
     }
 }
 
@@ -507,7 +507,7 @@ impl<'a> LoadContext<'a> {
         self.add_erased_loaded_labeled_asset_internal(
             label.into(),
             loaded_asset.into(),
-            Some(type_name::<A>()),
+            Some(bevy_utils::DebugName::type_name_str::<A>()),
         )
         .typed_debug_checked()
     }
